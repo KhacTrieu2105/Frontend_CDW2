@@ -1,0 +1,16 @@
+HUONG DAN CHAY FRONTEND BOOKSTORE
+
+1. Mo terminal trong thu muc frontend-bookstore
+2. Cai thu vien:
+   npm install
+3. Chay du an:
+   npm start
+4. Build production neu can:
+   npm run build
+
+CAC PHAN DA SUA:
+- Dua thanh tim kiem len Header/Navbar.
+- Trang Home nhan tu khoa tim kiem tu URL (?keyword=...).
+- Canh giua va lam moi giao dien gio hang.
+- Nang cap giao dien theo phong cach luxury: mau navy/gold, glass effect, shadow, border sang hon.
+- Them hieu ung hover, fade/rise khi chuyen trang, chuyen dong muot hon.

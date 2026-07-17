@@ -1,0 +1,65 @@
+.profile-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid rgba(9, 17, 31, 0.1);
+  margin-bottom: 8px;
+}
+
+.profile-tab {
+  background: none;
+  border: none;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-400, #666);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.profile-tab.active {
+  color: var(--navy-900, #14213d);
+  border-bottom-color: #e1c375;
+}
+
+.profile-tab:hover {
+  color: var(--navy-900, #14213d);
+}
+
+.wishlist-panel {
+  padding-top: 20px;
+}
+
+.wishlist-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: #666;
+}
+
+.wishlist-empty p {
+  margin-bottom: 14px;
+}
+
+.wishlist-panel .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.profile-card {
+  max-width: 420px;
+}
+.profile-success {
+  background: #d4edda;
+  color: #155724;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}

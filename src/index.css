@@ -1,0 +1,154 @@
+:root {
+  --navy-950: #09111f;
+  --navy-900: #101f3d;
+  --navy-800: #192e58;
+  --navy-700: #243f74;
+  --gold-500: #c9a24b;
+  --gold-400: #e1c375;
+  --gold-100: #fbefd4;
+  --cream-50: #fbf8f1;
+  --cream-100: #f3eadb;
+  --ink-900: #171717;
+  --ink-600: #55565c;
+  --ink-400: #8a8b92;
+  --line-100: #e9dfcf;
+  --white: #ffffff;
+  --success-500: #1f8a56;
+  --success-100: #e5f4ec;
+  --danger-500: #d64545;
+  --danger-100: #fbe9e9;
+  --warn-500: #b8791a;
+  --warn-100: #fbf0dc;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 8px 22px rgba(9, 17, 31, 0.06);
+  --shadow-md: 0 18px 40px rgba(9, 17, 31, 0.10);
+  --shadow-lg: 0 26px 70px rgba(9, 17, 31, 0.16);
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 12% 6%, rgba(225, 195, 117, 0.18), transparent 32%),
+    radial-gradient(circle at 88% 0%, rgba(16, 31, 61, 0.12), transparent 30%),
+    linear-gradient(180deg, #fffaf0 0%, var(--cream-50) 42%, #f6efe2 100%);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(201, 162, 75, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 162, 75, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 70%);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+a {
+  color: inherit;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(201, 162, 75, 0.28);
+  color: var(--navy-950);
+}
+
+.route-shell {
+  min-height: calc(100vh - 130px);
+  animation: route-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-fade {
+  animation: page-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes page-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.36);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
+}
+
+.loading-text {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--ink-400);
+  font-size: 0.95rem;
+}
+
+/* Toast notifications used across admin & storefront */
+.toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  min-width: 240px;
+  max-width: 340px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--navy-800);
+  font-size: 0.88rem;
+  color: var(--ink-900);
+  animation: toast-in 220ms ease;
+}
+.toast.success { border-left-color: var(--success-500); }
+.toast.error { border-left-color: var(--danger-500); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
